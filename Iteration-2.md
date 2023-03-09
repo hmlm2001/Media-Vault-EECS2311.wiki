@@ -1,13 +1,15 @@
 ### Overview 
 For iteration 2, a lot of new features were implemented. The user stories defined in previous iterations were expanded upon and completed with the exception of the promise to implement a page for Books (which will be explained down below).
 
+***
+
 ### Architecture
 ![](https://raw.githubusercontent.com/hmlm2001/Media-Vault-EECS2311/main/UML/UML%20Diagram.jpg)
 
+***
+
 #### Database
 We created a MySQL database that stores all the necessary information that is required by the Program. There are tables for users (For user information), logins (for login information), mediacollections (for personal vault information), mediarelations (for personal vault information as well, as well as allmovies (which stories movie information. Logins were encrypted so no password or username was stored in their raw form, providing security to the system. Some base data was also inputted:
-
-***
 
 username password
 | user1 111
@@ -22,16 +24,11 @@ username password
 | user10 101010
 | user11 111111
 
-***
-
 Around 100 movies were added.
-
-***
 
 Assigned initial values to vaults of user1, user2, user3, and user4. This can be viewed if the program is launched while using the DB
 
 ***
-
 
 #### Backend
 Was heavily modified. The first iteration only established the basic functionality of each defined method. In this iteration, they were all connected to both a stub and a DB (changed with the UseStub.setStubFlag(true/false); line). Now a quick overview of each class. 
@@ -48,6 +45,8 @@ The class MediaCollection.java is the personal vault that is associated with a u
 
 The class UseStub.java is used for unit testing. By setting the flag UseStub.setStubFlag(true);, the system switches to stub mode and uses hardcoded stub DBs for all their operations. This makes it so that the program is not persistent.
 
+***
+
 #### Persistence
 The persistence part of the architecture was heavily modified during this iteration. As the previous version did not connect to the MySQL database, many new classes were created to meet project requirements. The classes are listed below:
 
@@ -63,8 +62,12 @@ UserDB.java is used to store user ids and usernames, it is required by User.java
 
 AllMoviesDB.java is used by the user interface. It is used to establish the explore page and allow the search bar to function appropriately.
 
+***
+
 #### User Interface
 
+
+***
 
 ### Forgo Book Implementation
 In the original planning documents the application “MediaVault” was meant to be an app that was a hub of all media content including Movies and Books and would be able to keep track of your current watch/reads. 
