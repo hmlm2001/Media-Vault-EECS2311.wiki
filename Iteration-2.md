@@ -2,7 +2,7 @@
 For iteration 2, we...
 
 ### Architecture
-![uml-diagram](https://cdn.discordapp.com/attachments/1075816196072554536/1075816562205917254/UML_Diagram.png)
+![](https://raw.githubusercontent.com/hmlm2001/Media-Vault-EECS2311/main/UML/UML%20Diagram.jpg)
 ^^ will be replaced once new UML diagram is complete
 
 #### Database
