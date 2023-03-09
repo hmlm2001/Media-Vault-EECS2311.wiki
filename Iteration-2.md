@@ -49,6 +49,28 @@ The class MediaCollection.java is the personal vault that is associated with a u
 The class UseStub.java is used for unit testing. By setting the flag UseStub.setStubFlag(true);, the system switches to stub mode and uses hardcoded stub DBs for all their operations. This makes it so that the program is not persistent.
 
 #### Persistence
+The persistence part of the architecture was heavily modified during this iteration. As the previous version did not connect to the MySQL database, many new classes were created to meet project requirements. The classes are listed below:
 
+The JDBC_Connection.java class ensures that all classes within the persistence layer interact with the MySQL database through it. Its methods are static so that no objects are needed to create it.
+
+LoginDB.java is required by Encryption.java to check and possibly store values related to the logins page in the DB.
+
+MediaCollectionDB.java is required by MediaCollection.java. It uses the DB to store values associated with users and to be able to retrieve them upon the creation/login of the user.
+
+MovieDB.java is used to store and get the movies available in MediaVault, it is required by Movie.java. This class ensures that the right movie is returned when an id is inputted by Movie.java.
+
+UserDB.java is used to store user ids and usernames, it is required by User.java. This class makes sure that the id associated with a username in the database is returned accurately.
+
+AllMoviesDB.java is used by the user interface. It is used to establish the explore page and allow the search bar to function appropriately.
 
 #### User Interface
+
+
+### Forgo Book Implementation
+In the original planning documents the application “MediaVault” was meant to be an app that was a hub of all media content including Movies and Books and would be able to keep track of your current watch/reads. 
+
+We started off by creating the app based around the movie part and built on top of it. Once it came to the part where we had to acquire a database for the list of movies and all the information about them there was an abundant amount of resources available and different APIs we could use. We decided to go with the TMDB API as it had the best ratings and all the movie titles that anyone would want. We incorporated the API into the database “MovieDB”. 
+
+Just like with the movie section of the application we started to build the books section, there was a separate page meant for books. It was all the same concept as the movies but instead, we had to get a books API to make a database out of it that would show the different titles and be able to add to a watchlist. For books, there were limited resources available online and it was quite expensive. It was $30 USD/month just to have access to the API. The only cost associated with this application was the time spent building the application. This was an unexpected cost and one which we were not ready to make at the time. With this information, we decided as a collective group that it would be better to focus our manpower and resources to make the movies section as good-looking as smoothly operating and packed with features as much as possible. With this, we would put the books section on indefinite suspension until we have a proven business model and the resources available to be able to expand the application features into the book section.
+
+In the future, once a suitable database is found and financial constraints are lifted, MediaVault can implement the books section with a simple update to the app. 
