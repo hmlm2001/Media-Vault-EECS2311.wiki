@@ -9,18 +9,18 @@ We created a MySQL database that stores all the necessary information that is re
 
 ***
 
-Users w/ password 
-user1 111
-user2 222
-user3 333
-user4 444
-user5 555
-user6 666
-user7 777
-user8 888
-user9 999
-user10 101010
-user11 111111
+username password
+| user1 111
+| user2 222
+| user3 333
+| user4 444
+| user5 555
+| user6 666
+| user7 777
+| user8 888
+| user9 999
+| user10 101010
+| user11 111111
 
 ***
 
@@ -34,6 +34,7 @@ Assigned initial values to vaults of user1, user2, user3, and user4. This can be
 
 
 #### Backend
+Was heavily modified. The first iteration only established the basic functionality of each defined method. In this iteration, they were all connected to both a stub and a DB (changed with the UseStub.setStubFlag(true/false); line). Now a quick overview of each class. The two classes Login.java and Encryption.java are closely related. The user interface calls Login.java, which then, in turn, calls Encryption.java to encrypt inputted login credentials before passing it onto the persistence layer where it verifies and acts on the inputted data.
 
 #### Persistence
 
