@@ -1,14 +1,14 @@
-### Overview 
+## Overview 
 For iteration 2, a lot of new features were implemented. The user stories defined in previous iterations were expanded upon and completed with the exception of the promise to implement a page for Books (which will be explained down below).
 
 ***
 
-### Architecture
+## Architecture
 ![](https://raw.githubusercontent.com/hmlm2001/Media-Vault-EECS2311/main/UML/UML%20Diagram.jpg)
 
 ***
 
-#### Database
+### Database
 We created a MySQL database that stores all the necessary information that is required by the Program. There are tables for users (For user information), logins (for login information), mediacollections (for personal vault information), mediarelations (for personal vault information as well, as well as allmovies (which stories movie information. Logins were encrypted so no password or username was stored in their raw form, providing security to the system. Some base data was also inputted for testing:
 
 | username  | password |
@@ -31,7 +31,7 @@ Assigned initial values to vaults of user1, user2, user3, and user4. This can be
 
 ***
 
-#### Backend
+### Backend
 Was heavily modified. The first iteration only established the basic functionality of each defined method. In this iteration, they were all connected to both a stub and a DB (changed with the UseStub.setStubFlag(true/false); line). Now a quick overview of each class. 
 
 NOTE: All classes that are DB-dependent use UseStub.java.
@@ -48,7 +48,7 @@ The class UseStub.java is used for unit testing. By setting the flag UseStub.set
 
 ***
 
-#### Persistence
+### Persistence
 The persistence part of the architecture was heavily modified during this iteration. As the previous version did not connect to the MySQL database, many new classes were created to meet project requirements. The classes are listed below:
 
 The JDBC_Connection.java class ensures that all classes within the persistence layer interact with the MySQL database through it. Its methods are static so that no objects are needed to create it.
@@ -65,9 +65,17 @@ AllMoviesDB.java is used by the user interface. It is used to establish the expl
 
 ***
 
-#### User Interface
+### User Interface
+ExploreMovieUI.java represents the landing page after a user successfully signs up/logs in. Users are able to explore all the movies in the database by genre and horizontal scrolling is supported using the buttons next to each genre name.
 
-##### Swing Subpackage
+VaultUI.java represents the media collection for each user and it displays the list of movies a user has added to their vault. Within this class, users are also able to remove existing movies from their vaults.
+
+A navigation bar is included in both ExploreMoviesUI.java and VaultUI.java to allow users to navigate between both pages with ease. A search bar was added to the navbar that allows users to search for movies from the database and add them to their vaults. 
+Below the navbar is a temporary prompt on each page welcoming the user based on their username so they know what account is being used at all times. A log-out button was also added to the navbar to allow users to log out of their accounts when they wish to.
+
+MoviePageUI.java is used to display movie information after a specific movie has been clicked. After clicking a movie, this class allows users to see that movie's information such as its title, genre, release date, runtime and overview. A button was added to this class to enable users to add the selected movie to their vault and a validation check is done using the backend MediaCollection class to ensure that duplicate movies can not be added.
+
+#### Swing Subpackage
 This subpackage was created in the user interface package to help with the organization/creation of the UI.
 
 MyMouseAdapter.java and MyActionListener.java are used to define what happens in the UI when a button is clicked or a movie is selected. These classes extend the native java MouseAdapter class and implement the ActionLister class respectively and are modified to suit the functionality of this application.
@@ -76,7 +84,7 @@ PanelSearch.java, SearchItem.java and EventClick.java are used to create/design 
 
 ***
 
-### Forgo Book Implementation
+## Forgo Book Implementation
 In the original planning documents the application “MediaVault” was meant to be an app that was a hub of all media content including Movies and Books and would be able to keep track of your current watch/reads. 
 
 We started off by creating the app based around the movie part and built on top of it. Once it came to the part where we had to acquire a database for the list of movies and all the information about them there was an abundant amount of resources available and different APIs we could use. We decided to go with the TMDB API as it had the best ratings and all the movie titles that anyone would want. We incorporated the API into the database “MovieDB”. 
