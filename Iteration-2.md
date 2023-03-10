@@ -9,33 +9,25 @@ For iteration 2, a lot of new features were implemented. The user stories define
 ***
 
 #### Database
-We created a MySQL database that stores all the necessary information that is required by the Program. There are tables for users (For user information), logins (for login information), mediacollections (for personal vault information), mediarelations (for personal vault information as well, as well as allmovies (which stories movie information. Logins were encrypted so no password or username was stored in their raw form, providing security to the system. Some base data was also inputted:
-
-username password
-| user1 111
-| user2 222
-| user3 333
-| user4 444
-| user5 555
-| user6 666
-| user7 777
-| user8 888
-| user9 999
-| user10 101010
-| user11 111111
+We created a MySQL database that stores all the necessary information that is required by the Program. There are tables for users (For user information), logins (for login information), mediacollections (for personal vault information), mediarelations (for personal vault information as well, as well as allmovies (which stories movie information. Logins were encrypted so no password or username was stored in their raw form, providing security to the system. Some base data was also inputted for testing:
 
 | username  | password |
 | --------- | -------- |
 | user1  | 111  |
-| user1  | 111  |
-| user1  | 111  |
-| user1  | 111  |
-| user1  | 111  |
-
+| user2  | 222  |
+| user3  | 333  |
+| user4  | 444  |
+| user5  | 555  |
+| user6  | 666  |
+| user7  | 777  |
+| user8  | 888  |
+| user9  | 999  |
+| user10  | 101010  |
+| user11  | 111111  |
 
 Around 100 movies were added.
 
-Assigned initial values to vaults of user1, user2, user3, and user4. This can be viewed if the program is launched while using the DB
+Assigned initial values to vaults of user1, user2, user3, and user4. This can be viewed if the program is launched while using the real DB.
 
 ***
 
@@ -75,6 +67,12 @@ AllMoviesDB.java is used by the user interface. It is used to establish the expl
 
 #### User Interface
 
+##### Swing Subpackage
+This subpackage was created in the user interface package to help with the organization/creation of the UI.
+
+MyMouseAdapter.java and MyActionListener.java are used to define what happens in the UI when a button is clicked or a movie is selected. These classes extend the native java MouseAdapter class and implement the ActionLister class respectively and are modified to suit the functionality of this application.
+
+PanelSearch.java, SearchItem.java and EventClick.java are used to create/design the search bar in the application, with the latter being an interface that defines what happens when a movie is selected using the search bar. MyTextField.java extends the native swing JTextField class and is used to create a custom search bar. These 4 classes work together to allow users to search through the MediaVault library for specific movies.
 
 ***
 
