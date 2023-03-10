@@ -24,6 +24,15 @@ username password
 | user10 101010
 | user11 111111
 
+| username  | password |
+| --------- | -------- |
+| user1  | 111  |
+| user1  | 111  |
+| user1  | 111  |
+| user1  | 111  |
+| user1  | 111  |
+
+
 Around 100 movies were added.
 
 Assigned initial values to vaults of user1, user2, user3, and user4. This can be viewed if the program is launched while using the DB
