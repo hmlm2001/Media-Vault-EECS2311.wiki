@@ -25,7 +25,7 @@ We created a MySQL database that stores all the necessary information that is re
 | user10  | 101010  |
 | user11  | 111111  |
 
-Around 100 movies were added.
+Around 100 movies were added using information from [The Movie Database API](https://developers.themoviedb.org/3/getting-started/introduction), which is an API that has access to information on millions of movies and tv shows.
 
 Assigned initial values to vaults of user1, user2, user3, and user4. This can be viewed if the program is launched while using the real DB.
 
@@ -68,7 +68,7 @@ AllMoviesDB.java is used by the user interface. It is used to establish the expl
 ### User Interface
 The user interface was heavily expanded in this iteration following the creation of the log-in and sign-up pages from iteration 1.
 
-ExploreMovieUI.java represents the landing page after a user successfully signs up/logs in. Users are able to explore all the movies in the database by genre and horizontal scrolling is supported using the buttons next to each genre name.
+ExploreMoviesUI.java represents the landing page after a user successfully signs up/logs in. Users are able to explore all the movies in the database by genre and horizontal scrolling is supported using the buttons next to each genre name.
 
 VaultUI.java represents the media collection for each user and it displays the list of movies a user has added to their vault. Within this class, users are also able to remove existing movies from their vaults.
 
