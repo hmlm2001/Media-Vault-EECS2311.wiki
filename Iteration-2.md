@@ -66,6 +66,8 @@ AllMoviesDB.java is used by the user interface. It is used to establish the expl
 ***
 
 ### User Interface
+The user interface was heavily expanded in this iteration following the creation of the log-in and sign-up pages from iteration 1.
+
 ExploreMovieUI.java represents the landing page after a user successfully signs up/logs in. Users are able to explore all the movies in the database by genre and horizontal scrolling is supported using the buttons next to each genre name.
 
 VaultUI.java represents the media collection for each user and it displays the list of movies a user has added to their vault. Within this class, users are also able to remove existing movies from their vaults.
