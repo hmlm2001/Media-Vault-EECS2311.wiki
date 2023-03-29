@@ -19,13 +19,16 @@ We created RESET.sql to reset local DBs by deleting the "mediavault" database an
 
 ### Backend
 Recommendations.java to get recommendations from RecommendationsDB.java based on the user's vault.
+
 Reviews.java to set up review objects for use in the application.
 
 ***
 
 ### Persistence
 ActiveConnection.java to control SQL database connections.
+
 RecommendationsDB.java for getting recommendations from the DB.
+
 ReviewsDB.java for getting reviews from/adding reviews to the DB.
 
 ***
@@ -34,12 +37,16 @@ ReviewsDB.java for getting reviews from/adding reviews to the DB.
 The user interface was heavily expanded in this iteration following...
 
 Added statuses to VaultUI.java and buttons for easier scrolling.
+
 Added recommendations to ExploreMoviesUI.java and refactored genre sections by removing hard-coded sizes.
+
 Created ViewReviewsUI.java and AddReviewUI.java for reviews.
+
 Created ProfileUI.java for user icon personalization and user stats.
 
 #### Swing Subpackage
-Created SearchbarLogoSetup.java for refactoring searchbar/reducing code smell.
+Created SearchbarLogoSetup.java for refactoring searchbar/reducing code smells.
+
 Deleted MyActionListener.java and MyMouseAdapter.java
 
 ***
