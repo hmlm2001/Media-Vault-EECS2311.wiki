@@ -39,11 +39,11 @@ The class Review.java is used to gather reviews for a specific movie, both provi
 ***
 
 ### Persistence
-ActiveConnection.java to control SQL database connections.
+ActiveConnection.java to control the SQL database connections as used by JDBC_Connection.java and prevent excessive number of active connections to the same database.
 
-RecommendationsDB.java for getting recommendations from the DB.
+RecommendationsDB.java for getting recommendations from the DB based on the contents of a user's vault. It uses JDBC_Connection.java and ActiveConnection.java to get the relevant data from the SQL database.
 
-ReviewsDB.java for getting reviews from/adding reviews to the DB.
+ReviewsDB.java for getting reviews from and adding new reviews to the DB with help from Reviews.java.
 
 ***
 
@@ -52,11 +52,11 @@ The user interface was heavily expanded in this iteration following...
 
 Added statuses to VaultUI.java and buttons for easier scrolling.
 
-Added recommendations to ExploreMoviesUI.java and refactored genre sections by removing hard-coded sizes.
+Added recommendations to ExploreMoviesUI.java and refactored genre sections by removing hard-coded sizes. Recommendations come from Recommendations.java
 
-Created ViewReviewsUI.java and AddReviewUI.java for reviews.
+Created ViewReviewsUI.java and AddReviewUI.java for viewing current reviews and allowing users to add their own reviews respectively. Both classes uses Reviews.java to retrieve current reviews and add new ones.
 
-Created ProfileUI.java for user icon personalization and user stats.
+Created ProfileUI.java for user icon personalization and displaying user stats. User stats are based on the current contents of the user's vault.
 
 #### Swing Subpackage
 Created SearchbarLogoSetup.java for refactoring searchbar/reducing code smells.
