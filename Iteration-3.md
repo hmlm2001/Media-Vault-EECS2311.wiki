@@ -13,14 +13,28 @@ We split up our last original user story "Personalization and User Stats" into t
 ### Database
 In SETUP.sql, we created a review table with sample reviews in the "mediavault" database to store review information that can be accessed by users through the application. In addition, we implemented user icons in the database by incorporating them with each of the stub users (user1 to user11). Finally, we implemented statuses by adding statuses for each of the movies that were previously in the vaults of the stub users.
 
-We created RESET.sql to reset local DBs by deleting the "mediavault" database and the "mediavaultadmin" user. This was done for ease of testing new features and rerunning the SETUP.sql script.  
+We created RESET.sql to reset local DBs by deleting the "mediavault" database and the "mediavaultadmin" user. This was done to ease testing new features and rerunning the SETUP.sql script.  
 
 ***
 
 ### Backend
-Recommendations.java to get recommendations from RecommendationsDB.java based on the user's vault.
+The backend was expanded to support needed functionality in Iteration 3. New classes Recommendations.java and Review.java were added. Media.java, Movie.java, MediaCollection.java also underwent changes to accommodate new classes.
 
-Reviews.java to set up review objects for use in the application.
+NOTE: All classes that are DB-dependent use UseStub.java.
+
+The two classes Login.java and Encryption.java are closely related. The user interface calls Login.java, which then, in turn, calls Encryption.java to encrypt inputted login credentials before passing them onto the persistence layer where it verifies and acts on the inputted data.
+
+The two classes Media.java and Movie.java are very closely linked. Movie.java is the subclass of Media.java, so it contains all of its information. Movie.java is a solid class with the purpose of being able to create and store movie objects. It uses MovieDB.java to gather information about the movie stored in the database based on an input id. Movie.java and Media.java have both been modified by adding functionality such as status and moving some attributes such as genre and runtime to the Media.java class from the Movie.java class.
+
+The class User.java is used to create objects of users that are gathered using an input username and the UserDB.java class. Within the User.java class, a MediaCollection.java object exists. This is the vault associated with a user.
+
+The class MediaCollection.java is the personal vault that is associated with a user. This stores the user's movies and allows them to add or remove selected movies from their personal vaults. It has been further expanded to meet the needs of Iteration 3. Additional methods were added to gather statistics such as genre and status distribution.
+
+The class UseStub.java is used for unit testing. By setting the flag UseStub.setStubFlag(true);, the system switches to stub mode and uses hardcoded stub DBs for all their operations. This makes it so that the program is not persistent.
+
+The class Recommendations.java is used to provide the User Interface with a list of recommendations based on the users' preferences. Uses the database to get the list of recommendations.
+
+The class Review.java is used to gather reviews for a specific movie, both providing the username of who wrote it, as well as the review itself. It's a class that uses the database to gather the reviews associated with a specified movie.
 
 ***
 
