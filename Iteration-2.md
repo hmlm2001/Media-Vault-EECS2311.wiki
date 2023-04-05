@@ -4,7 +4,7 @@ For iteration 2, a lot of new features were implemented. The user stories define
 ***
 
 ## Architecture
-![](https://raw.githubusercontent.com/hmlm2001/Media-Vault-EECS2311/main/UML/UML%20Diagram.jpg)
+![](https://cdn.discordapp.com/attachments/1062794321797062830/1093215686043635852/UML_Diagram.jpg)
 
 ***
 
