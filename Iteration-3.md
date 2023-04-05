@@ -39,11 +39,26 @@ The class Review.java is used to gather reviews for a specific movie, both provi
 ***
 
 ### Persistence
-ActiveConnection.java to control the SQL database connections as used by JDBC_Connection.java and prevent excessive number of active connections to the same database.
+The persistence layer was modified to accommodate new features that were added. The classes ActiveConnection.java, RecommendationsDB.java and  ReviewsDB.java. Some features were also changed to support new functionality.
+
+ActiveConnection.java to control the SQL database connections as used by JDBC_Connection.java and prevent an excessive number of active connections to the same database.
 
 RecommendationsDB.java for getting recommendations from the DB based on the contents of a user's vault. It uses JDBC_Connection.java and ActiveConnection.java to get the relevant data from the SQL database.
 
 ReviewsDB.java for getting reviews from and adding new reviews to the DB with help from Reviews.java.
+
+The JDBC_Connection.java class ensures that all classes within the persistence layer interact with the MySQL database through it. Its methods are static so that no objects are needed to create it.
+
+LoginDB.java is required by Encryption.java to check and possibly store values related to the logins page in the DB.
+
+MediaCollectionDB.java is required by MediaCollection.java. It uses the DB to store values associated with users and to be able to retrieve them upon the creation/login of the user.
+
+MovieDB.java is used to store and get the movies available in MediaVault, it is required by Movie.java. This class ensures that the right movie is returned when an id is inputted by Movie.java.
+
+UserDB.java is used to store user ids and usernames, it is required by User.java. This class makes sure that the id associated with a username in the database is returned accurately.
+
+AllMoviesDB.java is used by the user interface. It is used to establish the explore page and allow the search bar to function appropriately.
+
 
 ***
 
