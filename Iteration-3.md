@@ -6,7 +6,7 @@ We split up our last original user story "Personalization and User Stats" into t
 ***
 
 ## Architecture
-![](file:///C:/School/LEEECS2311/Media-Vault-EECS2311/UML/UML%20Diagram.jpg)
+![](https://github.com/hmlm2001/Media-Vault-EECS2311/blob/main/UML/UML%20Diagram.jpg)
 
 ***
 
